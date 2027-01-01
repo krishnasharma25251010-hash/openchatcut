@@ -1,0 +1,10 @@
+{"level": 3, "use": "personal",
+ "core": "a topic to learn now with its field and a curious hook; more topics as rows; tap a topic opens its lesson; topics change through the day; a shuffle control; 4 fields: Neuroscience, Technology, Finance, Psychology",
+ "asked": "learn in a nerd way and a fun way, instead of scrolling Instagram",
+ "theme": null, "manner": null, "play": false, "build": "word",
+ "ideas": [
+  {"name": "Field colors", "body": "next: the topic large, its hook, then a list of more topics; the shape is a flat symbol of the field", "move": "colors", "holds": "the color and symbol show which of the 4 fields a topic is from", "own": false, "ground": "#1F2A6B, #18215A, #FFD84D, twin #141A3D", "rows": "a field symbol in its color, topic name, field name soft", "fit": 5, "calm": false},
+  {"name": "Periodic tile", "body": "next: a tile like a chemical element beside the topic", "move": "tiles", "holds": "the tile holds the topic's 2 letters and number of 40", "own": false, "ground": "#0E5A4F, #0A473F, #B9F5D8, twin #0B332D", "rows": "a small element tile, topic name, field", "fit": 5, "calm": false},
+  {"name": "Synapse dots", "body": "next: the topic over a dot grid of 40", "move": "dots", "holds": "each dot is a topic, the lit one is now", "own": false, "ground": "#5A2A82, #482069, #FFC2E8, twin #2E1745", "rows": "a dot in the field color, topic name", "fit": 3, "calm": false},
+  {"name": "Plain question", "body": "next: the topic in large type, 1 box with the hook", "move": "plate", "holds": "the box holds the hook of the topic", "own": false, "ground": "#F4EFE4, #E6DECD, #1F3A8A, twin #1B1D26", "rows": "topic name over field name", "fit": 4, "calm": true}
+ ]}

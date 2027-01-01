@@ -1,0 +1,8 @@
+# Written by the widget checker; rebuilt on each run
+.new
+.rounds.json
+kept/
+*.svg
+index.html
+preview.json
+start.js
