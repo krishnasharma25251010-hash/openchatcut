@@ -1,0 +1,8 @@
+{"harness": "2.0", "platform": "android", 
+  "name": "Nerd Topics",
+  "prompt": "These are some of the topics. I want to learn, and I'm interested. Make the widget of this, which I can see on my front phone screen instead of scrolling Instagram. When I open my phone, I see these topics, and if I want to, I can click some of the topics, which change when I open this phone. I tap it, and it redirects to the main thing where I can learn these topics and know information about these topics in a nerd way and a fun way. I can actually gain knowledge about these topics. (40 topics: neuroscience, technology, finance, psychology)",
+  "look": {"level": 3, "style": "Field colors", "move": "colors", "idea": "One idea to learn now, colored by field", "hero": "the topic's name in Bold", "archetype": "headline", "palette": "light purple ground, red, blue, yellow and violet for the 4 fields", "type": "default, name Bold"},
+  "hosts": [],
+  "connector": null,
+  "updates": [{"kind": "clock", "origin": "inferred", "every": 30}]
+}

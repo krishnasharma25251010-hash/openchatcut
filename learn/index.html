@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nerd table of ideas</title>
+<meta name="claude:search" content="A periodic table of 40 big ideas from neuroscience, technology, finance and psychology. Tap a tile to open a two-minute lesson with the short answer, how it works, the experiment behind it, what people get wrong and a one-question quiz. Flat coral, sky, yellow and lilac bands. Also: learning cards, microlearning, flashcards, explainer, something to read instead of scrolling.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#22132f);--ink:light-dark(#261736,#f5eeff);--soft:light-dark(#5a4770,#c2b7d0);--box:light-dark(#f1e7fd,#35214a);--line:light-dark(#cdbbe2,#5c4c6d);--on:#261736}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.sym{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:800;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+p{margin:0;max-width:66ch}
+a{color:inherit}
+.band{padding:clamp(24px,5vw,56px) max(5vw,18px)}
+.in{max-width:1080px;margin:auto}
+.neuro{--f:#ff9c86}.tech{--f:#a5ddfe}.fin{--f:#f3d350}.psy{--f:#d7b6ff}
+.fill{background:var(--f);color:var(--on)}
+svg{display:block}
+button,.btn{font:700 16px/1.2 "Red Hat Text",system-ui,sans-serif;min-height:48px;padding:12px 20px;border-radius:99px;border:2px solid var(--on);background:none;color:var(--on);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.main,button.main{background:var(--on);color:#fff}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+/* home */
+.pick .in{display:grid;grid-template-columns:minmax(0,1fr) clamp(96px,28vw,300px);gap:20px;align-items:center}
+.pick h1{font-size:19px;letter-spacing:0;grid-column:1/-1}
+.pick h2{font-size:clamp(34px,6.4vw,56px);margin:4px 0 12px}
+.pick .hook{font-size:clamp(18px,2.4vw,23px);line-height:1.4;margin-bottom:20px}
+.pick .row{grid-column:1/-1}
+.field h2{font-size:28px;display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.field h2 svg{width:34px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:8px}
+@media(min-width:900px){.grid{grid-template-columns:repeat(5,1fr)}}
+.tile{background:#ffffff8c;color:var(--on);border-radius:12px;padding:12px;min-height:118px;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.tile:hover{background:#ffffffd9}
+.tile .sym{font-size:34px}
+.tile b{font-size:15px;line-height:1.25;font-weight:700}
+.tile.done::after{content:"✓ Done";position:absolute;right:12px;top:12px;font-size:13px;font-weight:700}
+footer{color:var(--soft);font-size:15px}
+/* lesson */
+.top .in{display:grid;grid-template-columns:minmax(0,1fr) clamp(88px,24vw,240px);gap:18px;align-items:end}
+.top nav{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700}
+.top nav a{padding:10px 0}
+.top h1{font-size:clamp(34px,7vw,60px);overflow-wrap:break-word;hyphens:auto}
+.top .hook{font-size:clamp(18px,2.6vw,24px);line-height:1.4;grid-column:1/-1}
+.breath{font:700 clamp(21px,3.2vw,29px)/1.35 "Red Hat Display",system-ui,sans-serif;max-width:32em}
+.body{display:grid;gap:30px 48px}
+@media(min-width:820px){.body{grid-template-columns:1fr 1fr}.wide{grid-column:1/-1}}
+.body h2{font-size:22px;margin-bottom:8px}
+.care{background:var(--box);border-radius:16px;padding:20px}
+.play{border-radius:16px;padding:22px}
+.play h2{margin-bottom:4px}
+.play label{display:block;font-weight:500;margin:12px 0 2px}
+input[type=range]{width:100%;height:44px;accent-color:var(--on);margin:0}
+input[type=number]{width:84px;min-height:48px;font:700 20px "Red Hat Text",system-ui,sans-serif;text-align:center;border:2px solid var(--on);border-radius:12px;background:#fff;color:var(--on)}
+.bars{display:grid;gap:10px;margin:8px 0 12px}
+.bars div{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-size:15px}
+.bars b{font-size:18px;font-variant-numeric:tabular-nums}
+.bars i{grid-column:1/-1;height:14px;border-radius:7px;background:var(--on);min-width:5px}
+.log{list-style:none;padding:0;margin:12px 0 0;font-variant-numeric:tabular-nums}
+.opts{display:grid;gap:10px;margin-top:14px;max-width:620px}
+.opts button{border-radius:14px;justify-content:flex-start;text-align:start;font-weight:500;border-color:var(--line);color:var(--ink);min-height:54px}
+.opts button:disabled{cursor:default}
+.opts .right{background:var(--on);color:#fff;border-color:var(--on);font-weight:700}
+:root[data-theme=dark] .opts .right{background:#f5eeff;color:#261736}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .opts .right{background:#f5eeff;color:#261736}}
+.opts .wrong{text-decoration:line-through}
+.why{margin-top:14px}
+.next h2{font-size:24px;margin-bottom:14px}
+.next .row{margin-top:18px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<noscript><p class="band">This page needs JavaScript to show the lessons.</p></noscript>
+<script src="topics.js"></script>
+<script>
+{
+const T = window.TOPICS, app = document.getElementById("app");
+const FIELDS = { neuro: "Neuroscience", tech: "Technology", fin: "Finance", psy: "Psychology" };
+const byId = Object.fromEntries(T.map(t => [t.id, t]));
+const ART = {
+  neuro: '<path d="M24 24L10 10M24 24L38 8M24 24L6 30M24 24L22 42M24 24L42 30" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="24" r="9"/><circle cx="10" cy="10" r="4"/><circle cx="38" cy="8" r="4"/><circle cx="6" cy="30" r="4"/><circle cx="22" cy="42" r="4"/><circle cx="42" cy="30" r="4"/>',
+  tech: '<path d="M18 5V43M30 5V43M5 18H43M5 30H43" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><rect x="11" y="11" width="26" height="26" rx="5"/><rect x="18" y="18" width="12" height="12" rx="2" fill="var(--f)"/>',
+  fin: '<rect x="5" y="28" width="10" height="15" rx="3"/><rect x="19" y="17" width="10" height="26" rx="3"/><rect x="33" y="5" width="10" height="38" rx="3"/>',
+  psy: '<circle cx="17" cy="17" r="10"/><circle cx="29" cy="14" r="10"/><circle cx="36" cy="22" r="8"/><circle cx="16" cy="25" r="8"/><circle cx="28" cy="26" r="9"/><circle cx="14" cy="38" r="4"/><circle cx="7" cy="44" r="2.5"/>'
+};
+const art = f => `<svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">${ART[f]}</svg>`;
+let done = new Set();
+try { done = new Set(JSON.parse(localStorage.getItem("done") || "[]")); } catch {}
+const save = () => { try { localStorage.setItem("done", JSON.stringify([...done])); } catch {} };
+const any = not => { const fresh = T.filter(t => t.id !== not && !done.has(t.id)), from = fresh.length ? fresh : T.filter(t => t.id !== not); return from[Math.floor(Math.random() * from.length)]; };
+const num = n => n >= 1e15 ? n.toExponential(1).replace("e+", " × 10^") : n >= 1e12 ? +(n / 1e12).toFixed(1) + " trillion" : n >= 1e9 ? +(n / 1e9).toFixed(1) + " billion" : n >= 1e6 ? +(n / 1e6).toFixed(1) + " million" : Math.round(n).toLocaleString("en");
+
+// Small models to play with. bars: [name, value, text]; the longest bar is the largest value.
+const MODELS = {
+  "compound-interest": { title: "Watch 100 grow at 8%", label: v => `After ${v} years`, min: 1, max: 50, val: 25, bars: v => [["Interest on interest", 100 * 1.08 ** v, num(100 * 1.08 ** v)], ["Simple interest", 100 + 8 * v, num(100 + 8 * v)]], top: 100 * 1.08 ** 50 },
+  "moores-law": { title: "Double it every two years", label: v => `Year ${v}`, min: 1971, max: 2023, val: 1997, bars: v => [["Predicted transistors on a chip (bar on a log scale)", Math.log2(2300 * 2 ** ((v - 1971) / 2)), num(2300 * 2 ** ((v - 1971) / 2))]], top: Math.log2(2300 * 2 ** 26) },
+  "network-effects": { title: "Add people to the network", label: v => `${v} people`, min: 2, max: 60, val: 20, bars: v => [["People", v, num(v)], ["Possible links", v * (v - 1) / 2, num(v * (v - 1) / 2)]], top: 1770 },
+  "quantum-computing": { title: "How much does it take to describe them?", label: v => `${v} qubits`, min: 1, max: 100, val: 30, bars: v => [["Numbers needed (bar on a log scale)", v, num(2 ** v)]], top: 100 },
+  "economies-of-scale": { title: "Share a fixed cost of 1,000", label: v => `${v} units made, each costing 2 more`, min: 10, max: 1000, step: 10, val: 100, bars: v => [["Average cost of 1 unit", 1000 / v + 2, (1000 / v + 2).toFixed(2)]], top: 102 },
+  "inflation-targeting": { title: "What will 100 still buy?", label: v => `With prices up ${v}% a year`, min: 0, max: 12, val: 4, bars: v => [10, 20, 30].map(y => [`After ${y} years`, 100 / (1 + v / 100) ** y, num(100 / (1 + v / 100) ** y)]), top: 100 },
+  "risk-premium": { title: "Small premium, long time", label: v => `100 for 30 years, ${v} points above a 3% safe rate`, min: 0, max: 7, val: 5, bars: v => [["Safe", 100 * 1.03 ** 30, num(100 * 1.03 ** 30)], ["Risky, if the average comes true", 100 * (1.03 + v / 100) ** 30, num(100 * (1.03 + v / 100) ** 30)]], top: 100 * 1.1 ** 30 },
+  "attention-economy": { title: "Add up the scrolling", label: v => `${v} minutes a day`, min: 5, max: 240, step: 5, val: 60, bars: v => [["Full days and nights a year", v * 365 / 1440, num(v * 365 / 1440)], ["Books you could read in that time, at 6 hours each", v * 365 / 360, num(v * 365 / 360)]], top: 244 }
+};
+const play = t => {
+  if (t.id === "confirmation-bias") return `<section class="wide play fill"><h2>Find the rule</h2><p>2, 4, 6 follows my rule. Test any three numbers, as often as you like, then reveal it.</p>
+    <form id="test" class="row" style="margin-top:14px"><input type="number" id="n1" aria-label="First number" value="8"><input type="number" id="n2" aria-label="Second number" value="10"><input type="number" id="n3" aria-label="Third number" value="12"><button class="main">Test</button><button type="button" id="tell">Reveal the rule</button></form>
+    <ul class="log" id="log" aria-live="polite"></ul></section>`;
+  const m = MODELS[t.id];
+  return m ? `<section class="wide play fill"><h2>${m.title}</h2><label for="dial" id="dialname"></label><input type="range" id="dial" min="${m.min}" max="${m.max}" step="${m.step || 1}" value="${m.val}"><div class="bars" id="bars"></div></section>` : "";
+};
+const wire = t => {
+  const m = MODELS[t.id];
+  if (m) {
+    const dial = document.getElementById("dial"), show = () => {
+      const v = +dial.value;
+      document.getElementById("dialname").textContent = m.label(v);
+      document.getElementById("bars").innerHTML = m.bars(v).map(([n, x, s]) => `<div><span>${n}</span><b>${s}</b><i style="width:${Math.min(100, x / m.top * 100)}%"></i></div>`).join("");
+    };
+    dial.addEventListener("input", show); show();
+  }
+  const test = document.getElementById("test");
+  if (test) {
+    const log = document.getElementById("log"), say = s => { const li = document.createElement("li"); li.textContent = s; log.prepend(li); };
+    test.addEventListener("submit", e => { e.preventDefault(); const raw = ["n1", "n2", "n3"].map(i => document.getElementById(i).value); if (raw.some(x => x === "")) return say("Fill in all three numbers."); const n = raw.map(Number); say(`${n.join(", ")}: ${n[0] < n[1] && n[1] < n[2] ? "fits the rule" : "does not fit"}`); });
+    document.getElementById("tell").addEventListener("click", () => say("The rule: each number is larger than the one before. Did you ever test a set that you expected to fail?"));
+  }
+};
+
+const tile = t => `<a class="tile${done.has(t.id) ? " done" : ""}" href="#${t.id}"><span class="sym" aria-hidden="true">${t.sym}</span><b>${t.name}</b></a>`;
+
+let pick = any();
+function home() {
+  document.title = "Nerd table of ideas";
+  app.innerHTML = `<section class="band pick fill ${pick.f}"><div class="in"><h1>Nerd table of ideas</h1>
+    <div><p>${FIELDS[pick.f]}</p><h2>${pick.name}</h2><p class="hook">${pick.hook}</p></div>${art(pick.f)}
+    <div class="row"><a class="btn main" href="#${pick.id}">Find out</a><button id="again">Another one</button><span>${done.size ? `${done.size} of ${T.length} done` : `${T.length} lessons, about 2 minutes each`}</span></div></div></section>` +
+    Object.entries(FIELDS).map(([f, name]) => `<section class="band field fill ${f}"><div class="in"><h2>${art(f)}${name}</h2><div class="grid">${T.filter(t => t.f === f).map(tile).join("")}</div></div></section>`).join("") +
+    `<footer class="band"><div class="in"><p>Lessons you finish are marked in this browser only.</p></div></footer>`;
+  document.getElementById("again").addEventListener("click", () => { pick = any(pick.id); home(); document.getElementById("again").focus(); });
+}
+function lesson(t) {
+  document.title = t.name;
+  const [q, opts, right, why] = t.quiz, peers = T.filter(x => x.f === t.f), after = peers[(peers.indexOf(t) + 1) % peers.length];
+  app.innerHTML = `<header class="band top fill ${t.f}"><div class="in"><nav><a href="#all">All topics</a><span>${FIELDS[t.f]}</span></nav><h1>${t.name}</h1>${art(t.f)}<p class="hook">${t.hook}</p></div></header>
+  <article class="band ${t.f}"><div class="in body">
+    <p class="breath wide">${t.breath}</p>
+    ${t.id === "confirmation-bias" ? play(t) : ""}
+    <section><h2>Under the hood</h2><p>${t.hood}</p></section>
+    <section><h2>The story</h2><p>${t.story}</p></section>
+    ${t.id === "confirmation-bias" ? "" : play(t)}
+    <section class="care"><h2>Careful</h2><p>${t.careful}</p></section>
+    <section class="care"><h2>Try it today</h2><p>${t.spot}</p></section>
+    <section class="wide"><h2>Did it stick?</h2><p>${q}</p><div class="opts">${opts.map((o, i) => `<button data-i="${i}">${o}</button>`).join("")}</div><p class="why" id="why" aria-live="polite"></p></section>
+    <p class="wide">Go deeper: <a href="https://en.wikipedia.org/wiki/${encodeURIComponent(t.wiki)}" target="_blank" rel="noopener">${t.name} on Wikipedia</a></p>
+  </div></article>
+  <section class="band next fill ${t.f}"><div class="in"><h2>Connected ideas</h2><div class="grid">${t.rel.map(id => tile(byId[id])).join("")}</div>
+    <div class="row"><a class="btn main" href="#${after.id}">Next: ${after.name}</a><a class="btn" href="#${any(t.id).id}">Surprise me</a><a class="btn" href="#all">All topics</a></div></div></section>`;
+  const box = app.querySelector(".opts");
+  box.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b || b.disabled) return;
+    const i = +b.dataset.i;
+    [...box.children].forEach((x, k) => { x.disabled = true; if (k === right) x.className = "right"; else if (k === i) x.className = "wrong"; });
+    document.getElementById("why").textContent = (i === right ? "Right. " : "Not quite. ") + why;
+    done.add(t.id); save();
+  });
+  wire(t);
+}
+const route = () => { const t = byId[location.hash.slice(1)]; t ? lesson(t) : home(); scrollTo(0, 0); };
+addEventListener("hashchange", route);
+route();
+}
+</script>
+</body>
+</html>
